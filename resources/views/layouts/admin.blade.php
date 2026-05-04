@@ -10,12 +10,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1e293b; /* Slate dark */
-            --sidebar-active: #334155;
-            --bg-light: #f8f9fa;
+            --primary: #0f172a; /* Slate darker */
+            --sidebar-active: #3b82f6;
+            --bg-light: #f1f5f9;
             --white: #ffffff;
-            --text-dark: #333333;
-            --text-gray: #6b7280;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
             --btn-red: #ef4444;
             --btn-blue: #3b82f6;
             --btn-purple: #8b5cf6;
@@ -38,47 +38,57 @@
         /* Sidebar */
         .sidebar {
             width: 260px;
-            background-color: var(--primary);
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             color: var(--white);
             display: flex;
             flex-direction: column;
             position: fixed;
             height: 100vh;
             z-index: 100;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.05);
         }
 
         .sidebar-header {
-            padding: 20px;
-            font-size: 1.2rem;
+            padding: 25px 20px;
+            font-size: 1.25rem;
             font-weight: 700;
             text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
             margin-bottom: 20px;
+            letter-spacing: 1px;
+            color: #f8fafc;
         }
 
         .sidebar-menu {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 5px;
-            padding: 0 10px;
+            gap: 8px;
+            padding: 0 15px;
         }
 
         .sidebar-menu li a {
-            color: rgba(255,255,255,0.8);
+            color: #94a3b8;
             text-decoration: none;
-            padding: 12px 15px;
+            padding: 12px 18px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            border-radius: 8px;
-            transition: 0.3s ease;
+            gap: 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
         }
 
-        .sidebar-menu li a:hover,
-        .sidebar-menu li a.active {
-            background-color: var(--sidebar-active);
+        .sidebar-menu li a:hover {
+            background-color: rgba(255,255,255,0.05);
             color: var(--white);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-menu li a.active {
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
         }
 
         /* Main Content */
@@ -90,21 +100,66 @@
         }
 
         .header {
-            background-color: var(--white);
-            padding: 20px 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
         .header h1 {
             font-size: 1.5rem;
             color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .user-profile i {
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 50%;
+            color: var(--primary);
+        }
+
+        .btn-logout {
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
         }
 
         .content {
-            padding: 30px;
+            padding: 35px;
             flex: 1;
         }
 
@@ -112,7 +167,7 @@
         .btn {
             padding: 10px 20px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
             display: inline-flex;
@@ -120,15 +175,19 @@
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .btn-red { background-color: var(--btn-red); color: white; }
-        .btn-blue { background-color: var(--btn-blue); color: white; }
-        .btn-purple { background-color: var(--btn-purple); color: white; }
-        .btn-orange { background-color: var(--btn-orange); color: white; }
+        .btn-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; }
+        .btn-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; }
+        .btn-purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; }
+        .btn-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; }
 
-        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
 
         /* Cards Grid */
         .grid-container {
@@ -142,10 +201,17 @@
             background: white;
             border-radius: 16px;
             padding: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
             display: flex;
             flex-direction: column;
             position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
         }
 
         .product-card.not-ready::before {
@@ -318,6 +384,18 @@
     <div class="main-content">
         <div class="header">
             <h1>@yield('header_title')</h1>
+            <div class="header-right">
+                <div class="user-profile">
+                    <i class="fas fa-user"></i>
+                    {{ Auth::user()->name ?? 'Admin' }}
+                </div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </div>
         </div>
         <div class="content">
             @if(session('success'))

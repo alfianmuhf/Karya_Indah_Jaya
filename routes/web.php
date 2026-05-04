@@ -4,12 +4,18 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\AuthController;
 
 // User Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Admin Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+// Auth Routes
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Admin Routes (Protected)
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     // Redirect /admin to /admin/barang
     Route::get('/', function () {
         return redirect()->route('admin.barang.index');

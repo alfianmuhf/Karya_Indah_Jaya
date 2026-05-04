@@ -5,8 +5,8 @@
     <section id="profil">
         <div class="profil-container">
             <div class="profil-image">
-                <!-- Placeholder for Store Image, maybe a nice architectural or building material image -->
-                <img src="https://images.unsplash.com/photo-1541888086225-ee5e93df1a17?auto=format&fit=crop&q=80&w=800" alt="Karya Indah Jaya">
+                <!-- Gambar Toko -->
+                <img src="{{ asset('Toko.png') }}" alt="Karya Indah Jaya" style="width: 100%; height: auto; max-height: 500px; object-fit: cover;">
             </div>
             <div class="profil-content">
                 <h1>Pusat Material <span>Berkualitas</span> Untuk Bangunan Anda</h1>

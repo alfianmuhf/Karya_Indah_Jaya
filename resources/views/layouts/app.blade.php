@@ -284,6 +284,9 @@
             flex-direction: column;
             align-items: center;
             gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
         }
 
         .contact-item .icon-wrapper {
@@ -308,15 +311,15 @@
         .contact-item h4 {
             font-size: 1.1rem;
             font-weight: 600;
+            color: var(--white);
         }
 
-        .contact-item a {
+        .contact-item span {
             color: rgba(255,255,255,0.7);
-            text-decoration: none;
             transition: 0.3s;
         }
 
-        .contact-item a:hover {
+        .contact-item:hover span {
             color: var(--white);
         }
 
@@ -363,27 +366,27 @@
             <p>Punya pertanyaan atau butuh bantuan untuk memilih material bangunan? Jangan ragu untuk menghubungi kami.</p>
             
             <div class="contact-info">
-                <div class="contact-item">
+                <a href="https://wa.me/6287872928553" target="_blank" class="contact-item">
                     <div class="icon-wrapper">
                         <i class="fab fa-whatsapp"></i>
                     </div>
                     <h4>WhatsApp</h4>
-                    <a href="https://wa.me/087872928553" target="_blank">0878-7292-8553</a>
-                </div>
-                <div class="contact-item">
+                    <span>0878-7292-8553</span>
+                </a>
+                <a href="mailto:karya.indah.jaya@gmail.com" class="contact-item">
                     <div class="icon-wrapper">
                         <i class="fas fa-envelope"></i>
                     </div>
                     <h4>Email</h4>
-                    <a href="mailto:karya.indah.jaya@gmail.com">karya.indah.jaya@gmail.com</a>
-                </div>
-                <div class="contact-item">
+                    <span>karya.indah.jaya@gmail.com</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Toko+Bangunan+Karya+Indah+Jaya" target="_blank" class="contact-item">
                     <div class="icon-wrapper">
                         <i class="fas fa-map-marker-alt"></i>
                     </div>
                     <h4>Lokasi</h4>
-                    <span style="color: rgba(255,255,255,0.7);">Toko Karya Indah Jaya</span>
-                </div>
+                    <span>Toko Karya Indah Jaya</span>
+                </a>
             </div>
 
             <div class="copyright">
